@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Diseño hecho por Maswebs - Recording Studio &amp; Music Events</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Montserrat:wght@800;900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#7df4ff",
+                        "surface": "#131313",
+                        "surface-variant": "#353534",
+                        "error": "#ffb4ab",
+                        "primary-fixed-dim": "#ffb599",
+                        "outline-variant": "#5b4137",
+                        "on-tertiary-fixed": "#002022",
+                        "on-tertiary-container": "#003235",
+                        "on-primary-fixed": "#370e00",
+                        "error-container": "#93000a",
+                        "surface-container-low": "#1c1b1b",
+                        "on-secondary-fixed-variant": "#920703",
+                        "on-surface-variant": "#e4bfb1",
+                        "on-secondary": "#690000",
+                        "secondary-container": "#920703",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary-fixed": "#410000",
+                        "on-tertiary-fixed-variant": "#004f54",
+                        "outline": "#ab897d",
+                        "secondary-fixed": "#ffdad4",
+                        "secondary-fixed-dim": "#ffb4a8",
+                        "on-primary-fixed-variant": "#7f2b00",
+                        "surface-container": "#201f1f",
+                        "on-error": "#690005",
+                        "on-primary": "#5a1c00",
+                        "surface-dim": "#131313",
+                        "inverse-primary": "#a63b00",
+                        "surface-container-highest": "#353534",
+                        "inverse-surface": "#e5e2e1",
+                        "surface-container-high": "#2a2a2a",
+                        "primary-container": "#ff5e00",
+                        "on-tertiary": "#00363a",
+                        "tertiary": "#00dbe9",
+                        "tertiary-fixed-dim": "#00dbe9",
+                        "on-secondary-container": "#ff9a8a",
+                        "background": "#0a0a0a",
+                        "on-primary-container": "#531900",
+                        "tertiary-container": "#00a3ad",
+                        "surface-bright": "#3a3939",
+                        "primary": "#ff5e00",
+                        "secondary": "#ffb4a8",
+                        "primary-fixed": "#ffdbce",
+                        "surface-tint": "#ffb599",
+                        "inverse-on-surface": "#313030",
+                        "on-error-container": "#ffdad6",
+                        "on-surface": "#ffffff",
+                        "on-background": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "12px",
+                        "lg": "16px",
+                        "xl": "20px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "margin-desktop": "64px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "display-lg": ["Montserrat"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "headline-md": ["Montserrat"],
+                        "headline-lg": ["Montserrat"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "display-lg": ["72px", { "lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "900" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "900" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "800" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.01em", "fontWeight": "900" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            scroll-behavior: smooth;
+        }
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(255, 94, 0, 0.4);
+        }
+        .neon-text {
+            text-shadow: 0 0 10px rgba(255, 94, 0, 0.8), 0 0 20px rgba(255, 94, 0, 0.4);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(255, 94, 0, 0.3);
+            border-color: rgba(255, 94, 0, 0.5);
+        }
+        .zoom-hover {
+            transition: transform 0.5s ease;
+        }
+        .group:hover .zoom-hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="font-body-md bg-background text-on-background antialiased selection:bg-primary selection:text-white">
+<!-- 1. TopNavBar & HERO -->
+<nav class="fixed top-0 w-full z-50 bg-black/50 backdrop-blur-xl border-b border-white/5 transition-all duration-300">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="font-display-lg text-2xl md:text-headline-md text-primary neon-text uppercase tracking-tighter">
+            Diseño de Maswebs
+        </div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-headline-md text-label-md text-white hover:text-primary transition-colors duration-200" href="#services">Estudio</a>
+<a class="font-headline-md text-label-md text-white/70 hover:text-white transition-colors duration-200" href="#trust">Clientes</a>
+<a class="font-headline-md text-label-md text-white/70 hover:text-white transition-colors duration-200" href="#pricing">Precio</a>
+<a class="font-headline-md text-label-md text-white/70 hover:text-white transition-colors duration-200" href="#gallery">Gallería</a>
+<button class="bg-primary text-white font-label-md px-6 py-2 rounded-full hover:scale-105 transition-transform duration-200 glow-effect">Contactame</button>
+</div>
+</div>
+</nav>
+<header class="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<!-- Pseudo video loop using image + gradient animation for now -->
+<div class="bg-cover bg-center w-full h-full opacity-30" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBxr8u2C6gEWYhVe1qfUiwkp5b2okCDgMwyLDT_-5Og4_0tl6fQqxGBKPou3gMpeaNKa0YjFb4P1M_N1wfJR-Nz70B5_MVNUZBO-BbkZWOoiPMGQQFsLLpQhhfGqTfDZSWtE8_LqgZZ5THosXMrsOWQ6xJdeiSdpv_QH22Zl4S5RNCfx2owI18drdTKQZ6C2UbcHF0iz5ZV7An5IOXkV999qcc0nioKSLVSDA0THtrRWPVi_S8AqIiwug');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-primary/10 to-transparent mix-blend-overlay"></div>
+</div>
+<div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-5xl mx-auto flex flex-col items-center gap-6">
+<h1 class="font-display-lg text-headline-lg-mobile md:text-display-lg text-white text-balance leading-tight drop-shadow-2xl">
+            ¿Listo para sonar profesional y hacer vibrar Imbabura?
+        </h1>
+<p class="font-body-lg text-body-lg text-white/80 max-w-3xl text-balance">
+            Grabación musical y diseño de eventos en Atuntaqui, Andrade Marín.
+        </p>
+<button class="mt-8 bg-primary text-white font-label-md text-lg px-10 py-4 rounded-full hover:scale-105 transition-transform duration-300 glow-effect flex items-center gap-2">
+            QUIERO SONAR ASÍ
+            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</header>
+<!-- 2. SOCIAL PROOF -->
+<section class="py-20 bg-background border-y border-white/5 relative" id="trust">
+<div class="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent opacity-50 pointer-events-none"></div>
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col items-center gap-12 relative z-10">
+<div class="text-center">
+<h2 class="font-headline-md text-3xl md:text-headline-lg text-white mb-4">Creamos el sonido de Imbabura y el mundo</h2>
+<div class="flex justify-center gap-8 text-primary mt-6">
+<div class="flex flex-col items-center">
+<span class="text-4xl font-display-lg font-black">150+</span>
+<span class="text-sm font-label-md text-white/60 tracking-wider">PROYECTOS</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-4xl font-display-lg font-black">80+</span>
+<span class="text-sm font-label-md text-white/60 tracking-wider">EVENTOS</span>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap justify-center gap-12 opacity-50 grayscale hover:grayscale-0 transition-all duration-500 my-8">
+<span class="material-symbols-outlined text-5xl">graphic_eq</span>
+<span class="material-symbols-outlined text-5xl">mic</span>
+<span class="material-symbols-outlined text-5xl">speaker</span>
+<span class="material-symbols-outlined text-5xl">album</span>
+<span class="material-symbols-outlined text-5xl">headphones</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full mt-8">
+<!-- Testimonial 1 -->
+<div class="glass-panel p-8 rounded-xl card-hover flex flex-col gap-4">
+<div class="flex text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-white/80 font-body-md italic">"La calidad del sonido superó nuestras expectativas. El mejor estudio de la provincia sin duda."</p>
+<div class="mt-auto pt-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center font-bold text-primary">JP</div>
+<div>
+<p class="font-label-md text-white">Juan Pérez</p>
+<p class="text-xs text-white/50">Banda Local</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="glass-panel p-8 rounded-xl card-hover flex flex-col gap-4">
+<div class="flex text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-white/80 font-body-md italic">"Organizaron nuestro festival y el despliegue técnico fue impecable. 100% recomendados."</p>
+<div class="mt-auto pt-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center font-bold text-primary">MR</div>
+<div>
+<p class="font-label-md text-white">María Ruiz</p>
+<p class="text-xs text-white/50">Productora Independiente</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 3 -->
+<div class="glass-panel p-8 rounded-xl card-hover flex flex-col gap-4">
+<div class="flex text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-white/80 font-body-md italic">"Profesionalismo desde el día 1. Me guiaron en todo el proceso de grabación de mi EP."</p>
+<div class="mt-auto pt-4 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-variant flex items-center justify-center font-bold text-primary">DA</div>
+<div>
+<p class="font-label-md text-white">Diego Álvarez</p>
+<p class="text-xs text-white/50">Cantautor</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. SERVICES -->
+<section class="py-24 bg-surface-container-lowest" id="services">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<h2 class="font-display-lg text-4xl md:text-5xl text-center mb-16">Nuestros Servicios</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<!-- Studio -->
+<div class="glass-panel rounded-2xl overflow-hidden group">
+<div class="h-64 overflow-hidden relative">
+<div class="absolute inset-0 bg-black/40 z-10 group-hover:bg-black/20 transition-colors"></div>
+<img alt="Estudio" class="w-full h-full object-cover zoom-hover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuuH_ACrKxxHTL5uecuAS9Duf9dBc_fAzb_dmDlnVg0G2q_5zK73j0OtUCGo1I8lfgO727IEkH9KacJVdhnWIzgEaPJKrdojUvZYZbQNNkJ5pRK8a9zsVLMX7YFYQtLhRSLX0Gs0ICyb7dYGRtxBAR6dWePbsreNZhdRkF0yp_MlSTKFepRHJb5_gqs4DRAkXRRQVFr_xOMNJi5LugRjEZhU33ZbFABBzfMivI99PjnypAk62YeVeQQA"/>
+<h3 class="absolute bottom-6 left-6 z-20 font-headline-md text-3xl text-white drop-shadow-lg">Estudio de Grabación</h3>
+</div>
+<div class="p-8">
+<ul class="space-y-4 mb-8 text-white/80">
+<li class="flex items-start gap-3"><span class="material-symbols-outlined text-primary">check_circle</span> Equipamiento analógico y digital de gama alta.</li>
+<li class="flex items-start gap-3"><span class="material-symbols-outlined text-primary">check_circle</span> Acústica diseñada por profesionales.</li>
+<li class="flex items-start gap-3"><span class="material-symbols-outlined text-primary">check_circle</span> Productores con experiencia internacional.</li>
+</ul>
+<button class="w-full border border-primary text-primary hover:bg-primary hover:text-white font-label-md py-3 rounded-xl transition-all duration-300">Ver paquetes de estudio</button>
+</div>
+</div>
+<!-- Events -->
+<div class="glass-panel rounded-2xl overflow-hidden group">
+<div class="h-64 overflow-hidden relative">
+<div class="absolute inset-0 bg-black/40 z-10 group-hover:bg-black/20 transition-colors"></div>
+<img alt="Eventos" class="w-full h-full object-cover zoom-hover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNeOA2b7nDZC1X3I7E9JHhoinvGi5EOO_IatCLJtTcrWZ3ji9bvPUJglkW9Y2DjNTu-PBQ5uesjBGD5aPEPVH4cCp_3lZnJ6GLO6Qft1rJgL3-B6YNKP_4hgjEbgfrrULrCq1pcJgx18Es56zj2RhWRBoq58Ld6AlGgT4AFH1Bao7pfbEawuNNuXm4E6nUMslpVzqFrGop_uLTZ0cOuvJI0zpRYOC2ZI5JdYlmLAAPHE8hmbTn1OyLfA"/>
+<h3 class="absolute bottom-6 left-6 z-20 font-headline-md text-3xl text-white drop-shadow-lg">Diseño de Eventos</h3>
+</div>
+<div class="p-8">
+<ul class="space-y-4 mb-8 text-white/80">
+<li class="flex items-start gap-3"><span class="material-symbols-outlined text-primary">check_circle</span> Sistemas de sonido Line Array (RCF, JBL).</li>
+<li class="flex items-start gap-3"><span class="material-symbols-outlined text-primary">check_circle</span> Iluminación robótica y pantallas LED.</li>
+<li class="flex items-start gap-3"><span class="material-symbols-outlined text-primary">check_circle</span> Logística y stage management completo.</li>
+</ul>
+<button class="w-full border border-primary text-primary hover:bg-primary hover:text-white font-label-md py-3 rounded-xl transition-all duration-300">Ver paquetes de eventos</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. GAME CHANGER -->
+<section class="py-24 bg-background relative overflow-hidden">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
+<div class="text-center max-w-3xl mx-auto mb-16">
+<h2 class="font-display-lg text-4xl md:text-5xl mb-6">Tu dinero está seguro</h2>
+<p class="text-xl text-white/70">No somos improvisados. Somos tu partner técnico y musical.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="glass-panel p-8 rounded-2xl text-center card-hover">
+<div class="w-16 h-16 mx-auto bg-primary/20 rounded-full flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined text-3xl">bolt</span>
+</div>
+<h4 class="font-headline-md text-xl mb-4">Arranque Inmediato</h4>
+<p class="text-white/60">Plan de trabajo en 24h tras la confirmación.</p>
+</div>
+<div class="glass-panel p-8 rounded-2xl text-center card-hover">
+<div class="w-16 h-16 mx-auto bg-primary/20 rounded-full flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined text-3xl">support_agent</span>
+</div>
+<h4 class="font-headline-md text-xl mb-4">Soporte 24/7</h4>
+<p class="text-white/60">Comunicación directa por WhatsApp en todo momento.</p>
+</div>
+<div class="glass-panel p-8 rounded-2xl text-center card-hover">
+<div class="w-16 h-16 mx-auto bg-primary/20 rounded-full flex items-center justify-center text-primary mb-6">
+<span class="material-symbols-outlined text-3xl">handshake</span>
+</div>
+<h4 class="font-headline-md text-xl mb-4">Relación a Largo Plazo</h4>
+<p class="text-white/60">Nos importa tu crecimiento, no solo un proyecto.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. PROCESS -->
+<section class="py-24 bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<h2 class="font-display-lg text-4xl md:text-5xl text-center mb-20">Nuestro Proceso</h2>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+<div class="hidden md:block absolute top-12 left-[10%] right-[10%] h-0.5 bg-white/10 z-0"></div>
+<div class="relative z-10 flex flex-col items-center text-center group">
+<div class="w-24 h-24 rounded-full bg-background border-2 border-primary flex items-center justify-center text-2xl font-black mb-6 group-hover:bg-primary transition-colors duration-300">1</div>
+<h4 class="font-headline-md text-xl mb-2">Reserva</h4>
+<p class="text-sm text-white/60">Depósito del 50% para asegurar fecha.</p>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center group">
+<div class="w-24 h-24 rounded-full bg-background border-2 border-white/20 flex items-center justify-center text-2xl font-black mb-6 group-hover:border-primary transition-colors duration-300">2</div>
+<h4 class="font-headline-md text-xl mb-2">Llamada Creativa</h4>
+<p class="text-sm text-white/60">Definimos el concepto y requerimientos.</p>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center group">
+<div class="w-24 h-24 rounded-full bg-background border-2 border-white/20 flex items-center justify-center text-2xl font-black mb-6 group-hover:border-primary transition-colors duration-300">3</div>
+<h4 class="font-headline-md text-xl mb-2">Ejecución</h4>
+<p class="text-sm text-white/60">Trabajo en curso con updates cada 3 días.</p>
+</div>
+<div class="relative z-10 flex flex-col items-center text-center group">
+<div class="w-24 h-24 rounded-full bg-background border-2 border-white/20 flex items-center justify-center text-2xl font-black mb-6 group-hover:border-primary transition-colors duration-300">4</div>
+<h4 class="font-headline-md text-xl mb-2">Entrega Final</h4>
+<p class="text-sm text-white/60">Masterización o desmontaje del evento.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. PRICING -->
+<section class="py-24 bg-background" id="pricing">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<h2 class="font-display-lg text-4xl md:text-5xl text-center mb-16">Inversión</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<div class="glass-panel p-8 rounded-2xl flex flex-col">
+<h3 class="font-headline-md text-2xl mb-2">Pack Demo</h3>
+<p class="text-white/60 mb-6 h-12">Para artistas emergentes y maquetas.</p>
+<div class="mb-8"><span class="text-4xl font-black">$$</span></div>
+<ul class="space-y-4 mb-8 flex-1 text-white/80">
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary/70 text-sm">done</span> 4 horas de grabación</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary/70 text-sm">done</span> Mezcla básica</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary/70 text-sm">done</span> Entrega en 7 días</li>
+</ul>
+<button class="w-full bg-white/10 hover:bg-white/20 text-white font-label-md py-3 rounded-xl transition-colors">Solicitar Presupuesto</button>
+</div>
+<!-- Card 2 -->
+<div class="glass-panel p-8 rounded-2xl flex flex-col border border-primary relative transform md:-translate-y-4 glow-effect">
+<div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-white text-xs font-bold px-4 py-1 rounded-full uppercase">Popular</div>
+<h3 class="font-headline-md text-2xl mb-2">Evento Pequeño</h3>
+<p class="text-white/60 mb-6 h-12">Sonido para tocadas y fiestas privadas.</p>
+<div class="mb-8"><span class="text-4xl font-black">$$$</span></div>
+<ul class="space-y-4 mb-8 flex-1 text-white/80">
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-sm">done</span> Sistema PA (hasta 200 pax)</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-sm">done</span> Monitoreo y microfonía básica</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-sm">done</span> Ingeniero de sonido (4 hrs)</li>
+</ul>
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-label-md py-3 rounded-xl transition-colors">Solicitar Presupuesto</button>
+</div>
+<!-- Card 3 -->
+<div class="glass-panel p-8 rounded-2xl flex flex-col">
+<h3 class="font-headline-md text-2xl mb-2">Corporativo / Festival</h3>
+<p class="text-white/60 mb-6 h-12">Producción total para grandes aforos.</p>
+<div class="mb-8"><span class="text-4xl font-black">$$$$</span></div>
+<ul class="space-y-4 mb-8 flex-1 text-white/80">
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary/70 text-sm">done</span> Line Array &amp; Subwoofers</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary/70 text-sm">done</span> Diseño de iluminación y pantallas</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary/70 text-sm">done</span> Crew completo y stage manager</li>
+</ul>
+<button class="w-full bg-white/10 hover:bg-white/20 text-white font-label-md py-3 rounded-xl transition-colors">Solicitar Presupuesto</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. LOCAL COVERAGE -->
+<section class="py-24 bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row gap-12 items-center">
+<div class="flex-1">
+<h2 class="font-display-lg text-4xl mb-6">El corazón sonoro de Imbabura</h2>
+<p class="text-lg text-white/70 mb-8">Ubicados estratégicamente en Andrade Marín, Atuntaqui. Brindamos servicio a toda la provincia incluyendo Ibarra, Otavalo, Cotacachi y el norte del país.</p>
+<div class="flex items-center gap-4 text-primary">
+<span class="material-symbols-outlined text-3xl">location_on</span>
+<span class="font-headline-md text-xl">Andrade Marín, Atuntaqui</span>
+</div>
+</div>
+<div class="flex-1 w-full h-[400px] glass-panel rounded-2xl overflow-hidden flex items-center justify-center relative">
+<!-- Map Placeholder -->
+<div class="absolute inset-0 bg-background/50 z-10"></div>
+<img alt="Map" class="w-full h-full object-cover opacity-50 grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaea8rdgfjwJCVOV8Ar6F6pZAmpghximAUZqh1oh35NxZ0hw5ZaANolQdpepDAUMeGNW8RWcKtLXVYdkqU1fkqJMvT01vedrWOty_Dq5w2mylQgHHfENBbtsJRdtvkW53Hrq_iqFZgq_x8mQAb8mYjGBYpDnPIDYUf_LXXLNEFkDVAufyU3sqa2VDfpD1CzYR_EHtuHsBuPZ5klGeMRz26ebiLRL24OmColSZDPBEdwwYbyJ64dZOoAw"/>
+<div class="relative z-20 text-center">
+<span class="material-symbols-outlined text-primary text-5xl mb-2 drop-shadow-[0_0_15px_rgba(255,94,0,0.8)]">pin_drop</span>
+<p class="font-label-md text-white tracking-widest">MAPA INTERACTIVO</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 8. GALLERY -->
+<section class="py-24 bg-background" id="gallery">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<h2 class="font-display-lg text-4xl md:text-5xl text-center mb-16">Últimos Proyectos</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="h-48 md:h-64 glass-panel rounded-xl overflow-hidden group cursor-pointer relative">
+<img alt="Gallery" class="w-full h-full object-cover zoom-hover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2TO5iDsmgYq2NqtXwOcyYSwYHgvT6NH0QmqUCd253MjNpb5bgSc3OiS3XVNhhAd6Wf563IvdC_Dd4tTmSAOTgmcz02uCgXkkmdVeV2pjw3m0nW9H4NGXcD9g2Jf3vyIDlfYeX3OHBGs--Tn1kTv63HtpB13Kqr7oRiY-tIrm-xRCdoRtIVcP_PYrBBd-Ctm-6zvQZPF_S7ASVT4emazU86a-3qDpjN0uBuTzlUskr0Kk9lp0ebtwaxQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+<span class="text-white font-headline-md text-lg">Live Session</span>
+</div>
+</div>
+<div class="h-48 md:h-64 glass-panel rounded-xl overflow-hidden group cursor-pointer relative">
+<img alt="Gallery" class="w-full h-full object-cover zoom-hover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-RjDNR35Ry1kqoVWaQL85WpkE8p3slXzWzPppbAziWik9CgnDXhyukorZXDI4pt34mzr-ZlgGgU13FVr8IOW5PdDj53Q02zn0Ea__h8eQLnUbqxIE8j3BPdmSo8Kw8p3x48jcpykj4Kxh2zO6TwwHrQy36pWMg1PR42e2e2j6M03APad7DkevpbJq8tqU_A8HWWPFqfejRd4sycmtFIPGydMXVqqtk2DpTizV8qpMj8yZzc94huSeBQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+<span class="text-white font-headline-md text-lg">Festival Local</span>
+</div>
+</div>
+<div class="h-48 md:h-64 glass-panel rounded-xl overflow-hidden group cursor-pointer relative col-span-2">
+<img alt="Gallery" class="w-full h-full object-cover zoom-hover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhXwsViRmIAdJbzzopuT2ziBD99yRzhOBhapNt6woAeH9gALu-K7Bav2-TZNXD2aRyoeg8VooEKE_UGCv5KazoT7SSy0mNTn2Nml-WEJ_lck2neR1NI8dF_lJsQBD_jtmc1jzhoNDi1TicAkSGukyZUc835JXdCzaLZcCRNDlH8X7v0qcAQo8CX2sZKk-X0ZDdqLGnhhYwj9CJdiDtJ7v4_TGTUnRe89RFA0chdxg-PhteynzwgUKJyg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+<span class="text-white font-headline-md text-lg">Backstage Corporativo</span>
+</div>
+</div>
+<div class="h-48 md:h-64 glass-panel rounded-xl overflow-hidden group cursor-pointer relative col-span-2">
+<img alt="Gallery" class="w-full h-full object-cover zoom-hover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhfNELm-Ng8p-VgKOvXPIUsvMAsWlwP_kC3ActhRuLfMw8Y31H6n0peLM8LOOiWPrVQ85GOyNINBu1Y5LZUAnGjv1X9uAl6tsSYBhAA5Q-QBOkmSDh2EasCJmuRN35E1CO0nSVPW1YngFUFi67yxr6mVF1FD1tJgRjIZE-W-nASAk276FDiMWMD6PPCQheFAH6WogH1PsgVYHqNQ91lSTAL_Ooqex6nMnUwL2bbQothRM_GKBK2hziRQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+<span class="text-white font-headline-md text-lg">Estudio A</span>
+</div>
+</div>
+<div class="h-48 md:h-64 glass-panel rounded-xl overflow-hidden group cursor-pointer relative">
+<img alt="Gallery" class="w-full h-full object-cover zoom-hover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqvVkgNHurosa815TNeu94rhASSrPXTJFEkHd9tNhDHQveb2SS2qpKNXe57eMulu_hrYOchz3Uvrsac2DfySsNTqVFHGx31FAf-K7EHJsG_4fyLb5x-7fQFtPqofKtuL5wksfmRRk3kEBH1_iztC0JA9R_m1erT-GjRBKvn6HCesYTIy0GJEdzMqxBIEVUwv-AWPsnQgk1ENqNtE2KV5CKUrcxZnEMx_z74SfZL1i1jbeKUmQmsBPMgA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+<span class="text-white font-headline-md text-lg">Dj Set</span>
+</div>
+</div>
+<div class="h-48 md:h-64 glass-panel rounded-xl overflow-hidden group cursor-pointer relative">
+<img alt="Gallery" class="w-full h-full object-cover zoom-hover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0WxSCpOn9qdY_Eb1ZkVUmllXag6lK0svpIVqaCeqejJNtq2-ubA_Kv0yFbhlWG7V1BVupu5JrRVR7JW1pZEHHhqUxZHIvUHbw2yVMo6JkRYa55PlXYKO2MAZRXRwowqNOj_FmYERTwj-q9K7igUK2EYtvEtw08ELnau0W3sf9FBdsqWMk7sMjkEBwtGN_ldMRw7O1Gt4wQi6W4FQ2iREpEnIhlwPi5HOry0OTIgHBdipjjH_DvietTw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+<span class="text-white font-headline-md text-lg">Grabación EP</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 9. BLOG/RESOURCES -->
+<section class="py-24 bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<h2 class="font-display-lg text-4xl md:text-5xl text-center mb-16">Recursos</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<a class="group" href="#">
+<div class="h-48 rounded-2xl overflow-hidden mb-4">
+<img alt="Blog 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvRiMaT5JSAI6pq7H9-Fk7j2_5ZIfbprJRT6ex1yosE1sGjN1Vy9MfiYBPu5BrS-H6nGg1Q5j_pPf3t4Gco_jQa6hfvt6Tb3os5Ig2SGCLrSGBcyt4NJoltR0IRfitsbPdWh9I22zZGObULAais8ou7dqe5tEw8XEsm6tijuQ-jBwETls_R2dgCjDL2ZRENY58zTqA_S0jqk4peyOkZ28J_KVRP3X421xqwyhUhEk9j9elk_IUiqQZoQ"/>
+</div>
+<h4 class="font-headline-md text-xl mb-2 group-hover:text-primary transition-colors">Cómo preparar tu banda para el estudio</h4>
+<p class="text-white/60 text-sm">Consejos esenciales antes de presionar REC.</p>
+</a>
+<a class="group" href="#">
+<div class="h-48 rounded-2xl overflow-hidden mb-4">
+<img alt="Blog 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmM8VpmX7ZwVA6F69qkgjO21r0j8-cro1z8xx8jH1MX98dhQhoCKuDH_jsLGf1LWOe8o-t39gbYYtF_9YjMdSuvD_p0ABepSc3ioQpPmrtCDFzUk5PKwZNhKnOxYmZ7HALYcuSGmxZP3M0XXlwV-UTepGGIeg23O4Ed1-XiOPJdIdND43XJPaGbqVXkIxCSUD7Q2vKC406suRlnrbUA6hj2k09wOBMbuc8kEihcgXdxwWl3UL1O7SAKw"/>
+</div>
+<h4 class="font-headline-md text-xl mb-2 group-hover:text-primary transition-colors">Diferencias entre Sonido PA y Monitoreo</h4>
+<p class="text-white/60 text-sm">Guía técnica para organizar tu primer evento.</p>
+</a>
+<a class="group" href="#">
+<div class="h-48 rounded-2xl overflow-hidden mb-4">
+<img alt="Blog 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHbmlqHwdM4XDWwfHBfbI560qDuyVm5AZ_uVrw8kCGwERAJvLtMj5CG-R__wkibhGN9noHKUVyYE8pjtvKtcPzrzmbCMLLsjCxDBor2jFGkem2J4aWr66r9TWQypsyp1-KObPugH3Rwg-4lY_6W00xQeU5QQyPfvyFae2YmxkdB8F9zHzqyWYtyVQBQfL_3FJezGHoeYRbvcljjAFUiTpGMatCBoRIr_Or7gKEwkVqXEdsnIShrP1GAg"/>
+</div>
+<h4 class="font-headline-md text-xl mb-2 group-hover:text-primary transition-colors">El impacto visual en shows en vivo</h4>
+<p class="text-white/60 text-sm">Por qué la iluminación es tan importante como el audio.</p>
+</a>
+</div>
+</div>
+</section>
+<!-- 10. FOOTER -->
+<footer class="bg-background pt-20 pb-10 border-t border-white/10">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+<div>
+<div class="font-display-lg text-2xl text-primary neon-text uppercase tracking-tighter mb-4">
+                Tu Marca Aquí
+            </div>
+<p class="text-white/60">El sonido de Imbabura. Excelencia técnica y pasión musical para tus proyectos y eventos.</p>
+</div>
+<div>
+<h4 class="font-headline-md text-xl mb-4">Links Rápidos</h4>
+<ul class="space-y-2">
+<li><a class="text-white/60 hover:text-primary transition-colors" href="#services">Servicios</a></li>
+<li><a class="text-white/60 hover:text-primary transition-colors" href="#pricing">Precios</a></li>
+<li><a class="text-white/60 hover:text-primary transition-colors" href="#gallery">Galería</a></li>
+<li><a class="text-white/60 hover:text-primary transition-colors" href="#">Términos y Condiciones</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-headline-md text-xl mb-4">Contacto</h4>
+<ul class="space-y-4">
+<li class="flex items-center gap-3 text-white/60"><span class="material-symbols-outlined">location_on</span> Andrade Marín, Imbabura</li>
+<li class="flex items-center gap-3 text-white/60"><span class="material-symbols-outlined">phone</span> +593 99 999 9999</li>
+<li class="flex items-center gap-3 text-white/60"><span class="material-symbols-outlined">mail</span> contacto@tumarcaqui.com</li>
+</ul>
+<div class="flex gap-4 mt-6">
+<a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors" href="#"><span class="text-white">IG</span></a>
+<a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors" href="#"><span class="text-white">FB</span></a>
+<a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors" href="#"><span class="text-white">YT</span></a>
+</div>
+</div>
+</div>
+<div class="text-center text-white/40 text-sm border-t border-white/5 pt-8">
+        © 2024 Tu Marca Aquí. Andrade Marín, Imbabura. Todos los derechos reservados.
+    </div>
+</footer>
+<!-- Floating WhatsApp -->
+<a class="fixed bottom-8 right-8 bg-[#25D366] text-white w-14 h-14 rounded-full shadow-[0_0_20px_rgba(37,211,102,0.4)] hover:scale-110 hover:shadow-[0_0_30px_rgba(37,211,102,0.6)] transition-all z-50 flex items-center justify-center" href="#">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">chat</span>
+</a>
+</body></html>
