@@ -127,6 +127,11 @@
         .group:hover .zoom-hover {
             transform: scale(1.05);
         }
+        @media (min-width:768px) {
+            .buttonmobil {
+                visibility: hidden;
+            }
+        }
     </style>
 </head>
 <body class="font-body-md bg-background text-on-background antialiased selection:bg-primary selection:text-white">
@@ -134,7 +139,7 @@
 <nav class="fixed top-0 w-full z-50 bg-black/50 backdrop-blur-xl border-b border-white/5 transition-all duration-300">
 <div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
 <div class="font-display-lg text-2xl md:text-headline-md text-primary neon-text uppercase tracking-tighter">
-            Diseño de Maswebs
+            tumarca
         </div>
 <div class="hidden md:flex gap-8 items-center">
 <a class="font-headline-md text-label-md text-white hover:text-primary transition-colors duration-200" href="#services">Estudio</a>
@@ -143,7 +148,10 @@
 <a class="font-headline-md text-label-md text-white/70 hover:text-white transition-colors duration-200" href="#gallery">Gallería</a>
 <button class="bg-primary text-white font-label-md px-6 py-2 rounded-full hover:scale-105 transition-transform duration-200 glow-effect">Contactame</button>
 </div>
+<button class="buttonmobil bg-primary text-white font-label-md px-6 py-2 rounded-full hover:scale-105 transition-transform duration-200 glow-effect">Contactame</button>
+
 </div>
+
 </nav>
 <header class="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden">
 <div class="absolute inset-0 z-0">
